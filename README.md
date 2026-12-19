@@ -4,12 +4,36 @@
 [![CI status](https://github.com/afrizaldm/csv-dialect/actions/workflows/ci.yml/badge.svg)](https://github.com/afrizaldm/csv-dialect/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/afrizaldm/csv-dialect/blob/main/LICENSE)
 
-`csv-dialect` 0.1.0 inspects an already-decoded CSV text sample and reports the likely dialect: delimiter, quote character, escape style, BOM, line ending, a tri-state header hint, a bounded confidence score, cues, and diagnostics. Two adapters, `toCsvParseOptions` and `toPapaparseConfig`, turn that result into plain option objects for `csv-parse` and Papa Parse.
+`csv-dialect` 0.1.1 inspects an already-decoded CSV text sample and reports the likely dialect: delimiter, quote character, escape style, BOM, line ending, a tri-state header hint, a bounded confidence score, cues, and diagnostics. Two adapters, `toCsvParseOptions` and `toPapaparseConfig`, turn that result into plain option objects for `csv-parse` and Papa Parse.
 
-- Version `0.1.0`, MIT licensed, ESM, Node.js `>=20` and Bun `>=1.4.5`, zero runtime dependencies, TypeScript declarations included.
+- Version `0.1.1`, MIT licensed, ESM, Node.js `>=20` and Bun `>=1.4.5`, zero runtime dependencies, TypeScript declarations included.
 - [Install from npm](#installation) or run the [quickstart from this repository](#quickstart-from-this-repository).
-- A caller chooses the sample. There is no options parameter in 0.1.0, and the library does no network, filesystem, or logging work.
+- A caller chooses the sample. There is no options parameter in 0.1.1, and the library does no network, filesystem, or logging work.
 - See [CHANGELOG.md](https://github.com/afrizaldm/csv-dialect/blob/main/CHANGELOG.md) for release notes.
+
+## Why choose csv-dialect?
+
+`csv-dialect` is a focused detector you run before parsing, not a replacement for a CSV parser. It helps people, tools, and agents that receive CSV they did not produce get an explicit, explainable answer about the sample's syntax before they commit to parser options.
+
+- **Whole syntax profile in one call.** `detectDialect(sample)` returns the delimiter, quote character, escape style, BOM, line ending, and tri-state header hint together, instead of leaving you to configure each option by hand or glue together separate guesses.
+- **Uncertainty is part of the result.** Alongside the detected dialect you get a bounded confidence score (`0..0.99`), a confidence band, an `ambiguous` flag, ranked delimiter candidates, cues, and diagnostics. High confidence is evidence-gated, and headerless decimal-comma grids such as `"1,23;4,56\n7,89;1,01"` stay explicitly ambiguous rather than being guessed silently.
+- **Explainable and deterministic.** The same input always returns the same result. Damaged or unusual content (unclosed quote, invalid closing quote, mixed quote characters, ragged rows, mixed line endings, ignored blank rows) is reported through stable cue codes and severities, with plain-English messages for logs and reviews.
+- **Works with the parser you already use.** `toCsvParseOptions(result)` and `toPapaparseConfig(result)` map a detection to fresh, syntax-only option objects for `csv-parse` or Papa Parse. The adapters never import a parser at runtime and never add hidden relax, repair, trim, or dynamic-typing options.
+- **Small surface, no side effects.** Zero runtime dependencies, pure synchronous detection with no network, filesystem, or logging calls, ESM plus self-contained TypeScript declarations, and Node.js `>=20` / Bun `>=1.4.5` support.
+- **Contract-tested.** 20 committed fixtures, 96 tests in Node and Bun, 22 success vectors plus 8 error/boundary vectors, invariant checks, and real-parser compatibility tests against pinned `csv-parse@7.0.3` and `papaparse@5.7.2`.
+
+| Need | `csv-dialect` | A CSV parser alone (for example `csv-parse` or Papa Parse) | Hand-written sniffing |
+|---|---|---|---|
+| Parse rows and stream records | Not its job; pair it with a parser through the adapters | Yes, that is the parser's core job | No |
+| Decide delimiter, quote, escape, BOM, and line ending together | Yes, one `DetectionResult` for all of them | Parser-specific options or partial auto-detection; coverage varies by parser and version | You design, test, and maintain the heuristics |
+| Show confidence, ambiguity, ranked candidates, and cues | Yes, with explicit low/medium/high bands and evidence-gated high confidence | Not a standard parser output; varies by parser and version | Only if you build and maintain it |
+| Header hint without schema inference | Tri-state `present` / `absent` / `uncertain` hint | Usually an explicit caller option; automatic guessing varies | Up to your implementation |
+| Zero runtime dependencies and no I/O | Yes | Depends on the parser | Depends on your code |
+| Repair malformed CSV, infer types, or convert locales | No, out of scope; cues tell you what looks wrong | Parser-dependent; may need extra options or plugins | Up to your implementation |
+
+**Pick `csv-dialect` when** you need to inspect an unknown CSV sample first and then hand explicit options to a parser; when you want explainable output for logs, tests, or automated pipelines; or when you are building an agent or ingestion tool that must surface ambiguity instead of guessing.
+
+**Choose another tool when** you need the parser itself (use `csv-parse` or Papa Parse, optionally with `csv-dialect` in front), byte encoding detection (the input here is already decoded text), streaming row parsing, delimiter or quote styles outside the documented set, or automatic CSV repair and type conversion.
 
 ## Installation
 

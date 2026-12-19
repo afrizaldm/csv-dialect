@@ -1,6 +1,6 @@
 {
   "fixtureCount": 20,
-  "description": "Synthetic CSV fixtures for csv-dialect 0.1.0 with expected detection facts.",
+  "description": "Synthetic CSV fixtures for csv-dialect 0.1.1 with expected detection facts.",
   "fixtures": [
     {
       "id": "F01",

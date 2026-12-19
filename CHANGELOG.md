@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-19
+
+### Added
+
+- "Why choose csv-dialect?" section in the README, explaining the library's differentiators, how it fits alongside `csv-parse` and Papa Parse, how it compares with using a parser alone or hand-written sniffing, and when to choose a different tool.
+
+### Changed
+
+- Updated version references and links in the README, API documentation, fixture manifest description, and package metadata for the 0.1.1 release. Detection behavior and the public API are unchanged.
+
 ## [0.1.0] - 2026-12-19
 
 First public release.
@@ -28,5 +38,6 @@ First public release.
 - Input is a decoded string; encoding detection, parsing, validation, repair, type inference, and locale conversion are outside scope.
 - Adapters emit only the pinned option keys and add no relax, repair, skip, or dynamic-typing options.
 
-[Unreleased]: https://github.com/afrizaldm/csv-dialect/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/afrizaldm/csv-dialect/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/afrizaldm/csv-dialect/releases/tag/v0.1.1
 [0.1.0]: https://github.com/afrizaldm/csv-dialect/releases/tag/v0.1.0

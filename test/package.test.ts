@@ -40,7 +40,7 @@ const pkg = JSON.parse(packageText) as PackageJson;
 
 test('package metadata is MIT-licensed, public, ESM, Node 20+, zero runtime deps, and npm-ready', () => {
   assert.equal(pkg.name, 'csv-dialect');
-  assert.equal(pkg.version, '0.1.0');
+  assert.equal(pkg.version, '0.1.1');
   assert.equal(Object.hasOwn(pkg, 'private'), false);
   assert.equal(pkg.private, undefined);
   assert.equal(pkg.license, 'MIT');
@@ -91,6 +91,7 @@ test('package metadata is MIT-licensed, public, ESM, Node 20+, zero runtime deps
 
   const readme = readFileSync(join(repoRoot, 'README.md'), 'utf8');
   assert.match(readme, /^## Runtime and TypeScript support$/m);
+  assert.match(readme, /^## Why choose csv-dialect\?$/m);
   assert.ok(readme.includes('(https://github.com/afrizaldm/csv-dialect/blob/main/docs/adr/0002-runtime-and-typescript-support.md)'));
   assert.ok(readme.includes('committed fixture suite: 20/20 matched expected dialect/flags'));
   assert.ok(readme.includes('npm install csv-dialect'));
@@ -106,8 +107,10 @@ test('package metadata is MIT-licensed, public, ESM, Node 20+, zero runtime deps
 
   const changelog = readFileSync(join(repoRoot, 'CHANGELOG.md'), 'utf8');
   assert.ok(changelog.includes('## [Unreleased]'));
+  assert.ok(changelog.includes('## [0.1.1] - 2026-12-19'));
   assert.ok(changelog.includes('## [0.1.0] - 2026-12-19'));
-  assert.ok(changelog.includes('https://github.com/afrizaldm/csv-dialect/compare/v0.1.0...HEAD'));
+  assert.ok(changelog.includes('https://github.com/afrizaldm/csv-dialect/compare/v0.1.1...HEAD'));
+  assert.ok(changelog.includes('https://github.com/afrizaldm/csv-dialect/releases/tag/v0.1.1'));
   assert.ok(changelog.includes('https://github.com/afrizaldm/csv-dialect/releases/tag/v0.1.0'));
 
   const consumerText = readFileSync(join(repoRoot, 'test', 'types', 'consumer.ts'), 'utf8');

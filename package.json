@@ -1,6 +1,6 @@
 {
   "name": "csv-dialect",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Detect the dialect of a decoded CSV text sample and map it to csv-parse or Papa Parse options.",
   "license": "MIT",
   "author": "Afrizal Mahendra",
