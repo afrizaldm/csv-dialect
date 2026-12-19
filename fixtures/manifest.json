@@ -1,0 +1,1071 @@
+{
+  "fixtureCount": 20,
+  "description": "Synthetic CSV fixtures for csv-dialect 0.1.0 with expected detection facts.",
+  "fixtures": [
+    {
+      "id": "F01",
+      "file": "01-comma-clear-header.csv",
+      "category": "comma delimiter with a clear header row and LF line endings",
+      "coverage": [
+        "delimiter-comma",
+        "header-present",
+        "lf"
+      ],
+      "expectedKind": "detected",
+      "expected": {
+        "dialect": {
+          "delimiter": ",",
+          "quote": "\"",
+          "escape": "double",
+          "bom": false,
+          "lineEnding": "lf",
+          "header": "present"
+        },
+        "confidence": 0.99,
+        "band": "high",
+        "ambiguous": false,
+        "cues": [
+          "quote_not_observed",
+          "escape_not_observed"
+        ],
+        "candidates": [
+          {
+            "delimiter": ",",
+            "score": 1,
+            "modalFieldCount": 4,
+            "matchingRecords": 4,
+            "records": 4
+          }
+        ],
+        "diagnostics": {
+          "records": 4,
+          "consistentRecords": 4,
+          "irregularRecords": 0,
+          "modalFieldCount": 4,
+          "blankRecordsIgnored": 0,
+          "quoteObserved": false,
+          "escapeObserved": false,
+          "mixedQuoteChars": false,
+          "unclosedQuote": false,
+          "invalidClosingQuote": false,
+          "headerSignals": {
+            "headerLikeColumns": 2,
+            "dataLikeColumns": 0,
+            "neutralColumns": 2,
+            "comparedRows": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "F02",
+      "file": "02-semicolon-decimal-comma-header.csv",
+      "category": "semicolon CSV with comma decimals and a header row",
+      "coverage": [
+        "delimiter-semicolon",
+        "decimal-comma-header",
+        "header-present",
+        "lf"
+      ],
+      "expectedKind": "detected",
+      "expected": {
+        "dialect": {
+          "delimiter": ";",
+          "quote": "\"",
+          "escape": "double",
+          "bom": false,
+          "lineEnding": "lf",
+          "header": "present"
+        },
+        "confidence": 0.99,
+        "band": "high",
+        "ambiguous": false,
+        "cues": [
+          "decimal_comma_suspected",
+          "quote_not_observed",
+          "escape_not_observed"
+        ],
+        "candidates": [
+          {
+            "delimiter": ";",
+            "score": 1,
+            "modalFieldCount": 3,
+            "matchingRecords": 4,
+            "records": 4
+          },
+          {
+            "delimiter": ",",
+            "score": 0.75,
+            "modalFieldCount": 2,
+            "matchingRecords": 3,
+            "records": 4
+          }
+        ],
+        "diagnostics": {
+          "records": 4,
+          "consistentRecords": 4,
+          "irregularRecords": 0,
+          "modalFieldCount": 3,
+          "blankRecordsIgnored": 0,
+          "quoteObserved": false,
+          "escapeObserved": false,
+          "mixedQuoteChars": false,
+          "unclosedQuote": false,
+          "invalidClosingQuote": false,
+          "headerSignals": {
+            "headerLikeColumns": 2,
+            "dataLikeColumns": 0,
+            "neutralColumns": 1,
+            "comparedRows": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "F03",
+      "file": "03-semicolon-decimal-grid-no-header.csv",
+      "category": "headerless decimal-comma grid that is genuinely ambiguous between comma and semicolon",
+      "coverage": [
+        "delimiter-semicolon",
+        "decimal-comma-grid-headerless",
+        "ambiguous-near-tie"
+      ],
+      "expectedKind": "ambiguous",
+      "expected": {
+        "dialect": {
+          "delimiter": ";",
+          "quote": "\"",
+          "escape": "double",
+          "bom": false,
+          "lineEnding": "lf",
+          "header": "absent"
+        },
+        "confidence": 0,
+        "band": "low",
+        "ambiguous": true,
+        "cues": [
+          "ambiguous_delimiter",
+          "decimal_comma_suspected",
+          "quote_not_observed",
+          "escape_not_observed"
+        ],
+        "candidates": [
+          {
+            "delimiter": ";",
+            "score": 1,
+            "modalFieldCount": 2,
+            "matchingRecords": 4,
+            "records": 4
+          },
+          {
+            "delimiter": ",",
+            "score": 1,
+            "modalFieldCount": 3,
+            "matchingRecords": 4,
+            "records": 4
+          }
+        ],
+        "diagnostics": {
+          "records": 4,
+          "consistentRecords": 4,
+          "irregularRecords": 0,
+          "modalFieldCount": 2,
+          "blankRecordsIgnored": 0,
+          "quoteObserved": false,
+          "escapeObserved": false,
+          "mixedQuoteChars": false,
+          "unclosedQuote": false,
+          "invalidClosingQuote": false,
+          "headerSignals": {
+            "headerLikeColumns": 0,
+            "dataLikeColumns": 2,
+            "neutralColumns": 0,
+            "comparedRows": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "F04",
+      "file": "04-tab-delimited.tsv",
+      "category": "tab-delimited export with a clear header row",
+      "coverage": [
+        "delimiter-tab",
+        "header-present",
+        "lf"
+      ],
+      "expectedKind": "detected",
+      "expected": {
+        "dialect": {
+          "delimiter": "\t",
+          "quote": "\"",
+          "escape": "double",
+          "bom": false,
+          "lineEnding": "lf",
+          "header": "present"
+        },
+        "confidence": 0.99,
+        "band": "high",
+        "ambiguous": false,
+        "cues": [
+          "quote_not_observed",
+          "escape_not_observed"
+        ],
+        "candidates": [
+          {
+            "delimiter": "\t",
+            "score": 1,
+            "modalFieldCount": 4,
+            "matchingRecords": 4,
+            "records": 4
+          }
+        ],
+        "diagnostics": {
+          "records": 4,
+          "consistentRecords": 4,
+          "irregularRecords": 0,
+          "modalFieldCount": 4,
+          "blankRecordsIgnored": 0,
+          "quoteObserved": false,
+          "escapeObserved": false,
+          "mixedQuoteChars": false,
+          "unclosedQuote": false,
+          "invalidClosingQuote": false,
+          "headerSignals": {
+            "headerLikeColumns": 1,
+            "dataLikeColumns": 0,
+            "neutralColumns": 3,
+            "comparedRows": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "F05",
+      "file": "05-pipe-catalog-crlf.csv",
+      "category": "pipe-delimited catalog with CRLF line endings",
+      "coverage": [
+        "delimiter-pipe",
+        "crlf",
+        "header-present"
+      ],
+      "expectedKind": "detected",
+      "expected": {
+        "dialect": {
+          "delimiter": "|",
+          "quote": "\"",
+          "escape": "double",
+          "bom": false,
+          "lineEnding": "crlf",
+          "header": "present"
+        },
+        "confidence": 0.99,
+        "band": "high",
+        "ambiguous": false,
+        "cues": [
+          "quote_not_observed",
+          "escape_not_observed"
+        ],
+        "candidates": [
+          {
+            "delimiter": "|",
+            "score": 1,
+            "modalFieldCount": 3,
+            "matchingRecords": 4,
+            "records": 4
+          }
+        ],
+        "diagnostics": {
+          "records": 4,
+          "consistentRecords": 4,
+          "irregularRecords": 0,
+          "modalFieldCount": 3,
+          "blankRecordsIgnored": 0,
+          "quoteObserved": false,
+          "escapeObserved": false,
+          "mixedQuoteChars": false,
+          "unclosedQuote": false,
+          "invalidClosingQuote": false,
+          "headerSignals": {
+            "headerLikeColumns": 1,
+            "dataLikeColumns": 0,
+            "neutralColumns": 2,
+            "comparedRows": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "F06",
+      "file": "06-bom-comma-lf.csv",
+      "category": "UTF-8 BOM at the start of a comma CSV with LF line endings",
+      "coverage": [
+        "delimiter-comma",
+        "bom",
+        "lf",
+        "header-present"
+      ],
+      "expectedKind": "detected",
+      "expected": {
+        "dialect": {
+          "delimiter": ",",
+          "quote": "\"",
+          "escape": "double",
+          "bom": true,
+          "lineEnding": "lf",
+          "header": "present"
+        },
+        "confidence": 0.99,
+        "band": "high",
+        "ambiguous": false,
+        "cues": [
+          "bom_detected",
+          "quote_not_observed",
+          "escape_not_observed"
+        ],
+        "candidates": [
+          {
+            "delimiter": ",",
+            "score": 1,
+            "modalFieldCount": 3,
+            "matchingRecords": 3,
+            "records": 3
+          }
+        ],
+        "diagnostics": {
+          "records": 3,
+          "consistentRecords": 3,
+          "irregularRecords": 0,
+          "modalFieldCount": 3,
+          "blankRecordsIgnored": 0,
+          "quoteObserved": false,
+          "escapeObserved": false,
+          "mixedQuoteChars": false,
+          "unclosedQuote": false,
+          "invalidClosingQuote": false,
+          "headerSignals": {
+            "headerLikeColumns": 1,
+            "dataLikeColumns": 0,
+            "neutralColumns": 2,
+            "comparedRows": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "F07",
+      "file": "07-lf-quoted-newline.csv",
+      "category": "LF records with a quoted field containing an embedded newline",
+      "coverage": [
+        "quoted-newline",
+        "lf",
+        "quoted-field"
+      ],
+      "expectedKind": "detected",
+      "expected": {
+        "dialect": {
+          "delimiter": ",",
+          "quote": "\"",
+          "escape": "double",
+          "bom": false,
+          "lineEnding": "lf",
+          "header": "present"
+        },
+        "confidence": 0.99,
+        "band": "high",
+        "ambiguous": false,
+        "cues": [
+          "escape_not_observed"
+        ],
+        "candidates": [
+          {
+            "delimiter": ",",
+            "score": 1,
+            "modalFieldCount": 3,
+            "matchingRecords": 3,
+            "records": 3
+          }
+        ],
+        "diagnostics": {
+          "records": 3,
+          "consistentRecords": 3,
+          "irregularRecords": 0,
+          "modalFieldCount": 3,
+          "blankRecordsIgnored": 0,
+          "quoteObserved": true,
+          "escapeObserved": false,
+          "mixedQuoteChars": false,
+          "unclosedQuote": false,
+          "invalidClosingQuote": false,
+          "headerSignals": {
+            "headerLikeColumns": 1,
+            "dataLikeColumns": 0,
+            "neutralColumns": 2,
+            "comparedRows": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "F08",
+      "file": "08-crlf-comma-escaped-quotes.csv",
+      "category": "CRLF comma CSV using doubled-quote escaping",
+      "coverage": [
+        "doubled-quote-escape",
+        "crlf",
+        "quoted-field"
+      ],
+      "expectedKind": "detected",
+      "expected": {
+        "dialect": {
+          "delimiter": ",",
+          "quote": "\"",
+          "escape": "double",
+          "bom": false,
+          "lineEnding": "crlf",
+          "header": "present"
+        },
+        "confidence": 0.99,
+        "band": "high",
+        "ambiguous": false,
+        "cues": [],
+        "candidates": [
+          {
+            "delimiter": ",",
+            "score": 1,
+            "modalFieldCount": 2,
+            "matchingRecords": 4,
+            "records": 4
+          }
+        ],
+        "diagnostics": {
+          "records": 4,
+          "consistentRecords": 4,
+          "irregularRecords": 0,
+          "modalFieldCount": 2,
+          "blankRecordsIgnored": 0,
+          "quoteObserved": true,
+          "escapeObserved": true,
+          "mixedQuoteChars": false,
+          "unclosedQuote": false,
+          "invalidClosingQuote": false,
+          "headerSignals": {
+            "headerLikeColumns": 1,
+            "dataLikeColumns": 0,
+            "neutralColumns": 1,
+            "comparedRows": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "F09",
+      "file": "09-backslash-escape-quotes.csv",
+      "category": "comma CSV using backslash-escaped quotes",
+      "coverage": [
+        "backslash-escape",
+        "quoted-field"
+      ],
+      "expectedKind": "detected",
+      "expected": {
+        "dialect": {
+          "delimiter": ",",
+          "quote": "\"",
+          "escape": "backslash",
+          "bom": false,
+          "lineEnding": "lf",
+          "header": "present"
+        },
+        "confidence": 0.99,
+        "band": "high",
+        "ambiguous": false,
+        "cues": [],
+        "candidates": [
+          {
+            "delimiter": ",",
+            "score": 1,
+            "modalFieldCount": 2,
+            "matchingRecords": 4,
+            "records": 4
+          }
+        ],
+        "diagnostics": {
+          "records": 4,
+          "consistentRecords": 4,
+          "irregularRecords": 0,
+          "modalFieldCount": 2,
+          "blankRecordsIgnored": 0,
+          "quoteObserved": true,
+          "escapeObserved": true,
+          "mixedQuoteChars": false,
+          "unclosedQuote": false,
+          "invalidClosingQuote": false,
+          "headerSignals": {
+            "headerLikeColumns": 1,
+            "dataLikeColumns": 0,
+            "neutralColumns": 1,
+            "comparedRows": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "F10",
+      "file": "10-quoted-delimiter-comma.csv",
+      "category": "quoted field containing commas (delimiter inside quotes)",
+      "coverage": [
+        "quoted-delimiter",
+        "quoted-field"
+      ],
+      "expectedKind": "detected",
+      "expected": {
+        "dialect": {
+          "delimiter": ",",
+          "quote": "\"",
+          "escape": "double",
+          "bom": false,
+          "lineEnding": "lf",
+          "header": "present"
+        },
+        "confidence": 0.99,
+        "band": "high",
+        "ambiguous": false,
+        "cues": [
+          "escape_not_observed"
+        ],
+        "candidates": [
+          {
+            "delimiter": ",",
+            "score": 1,
+            "modalFieldCount": 3,
+            "matchingRecords": 4,
+            "records": 4
+          }
+        ],
+        "diagnostics": {
+          "records": 4,
+          "consistentRecords": 4,
+          "irregularRecords": 0,
+          "modalFieldCount": 3,
+          "blankRecordsIgnored": 0,
+          "quoteObserved": true,
+          "escapeObserved": false,
+          "mixedQuoteChars": false,
+          "unclosedQuote": false,
+          "invalidClosingQuote": false,
+          "headerSignals": {
+            "headerLikeColumns": 1,
+            "dataLikeColumns": 0,
+            "neutralColumns": 2,
+            "comparedRows": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "F11",
+      "file": "11-single-column-plain.csv",
+      "category": "plain single-column CSV with no delimiter evidence and an unclear header",
+      "coverage": [
+        "single-column",
+        "header-uncertain"
+      ],
+      "expectedKind": "ambiguous",
+      "expected": {
+        "dialect": {
+          "delimiter": ",",
+          "quote": "\"",
+          "escape": "double",
+          "bom": false,
+          "lineEnding": "lf",
+          "header": "uncertain"
+        },
+        "confidence": 0,
+        "band": "low",
+        "ambiguous": true,
+        "cues": [
+          "no_delimiter_evidence",
+          "quote_not_observed",
+          "escape_not_observed",
+          "header_uncertain"
+        ],
+        "candidates": [],
+        "diagnostics": {
+          "records": 4,
+          "consistentRecords": 4,
+          "irregularRecords": 0,
+          "modalFieldCount": 1,
+          "blankRecordsIgnored": 0,
+          "quoteObserved": false,
+          "escapeObserved": false,
+          "mixedQuoteChars": false,
+          "unclosedQuote": false,
+          "invalidClosingQuote": false,
+          "headerSignals": {
+            "headerLikeColumns": 0,
+            "dataLikeColumns": 0,
+            "neutralColumns": 1,
+            "comparedRows": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "F12",
+      "file": "12-single-column-quoted-comma.csv",
+      "category": "quoted single-column CSV whose commas sit inside quotes",
+      "coverage": [
+        "single-column-quoted-comma",
+        "quoted-field"
+      ],
+      "expectedKind": "ambiguous",
+      "expected": {
+        "dialect": {
+          "delimiter": ",",
+          "quote": "\"",
+          "escape": "double",
+          "bom": false,
+          "lineEnding": "lf",
+          "header": "uncertain"
+        },
+        "confidence": 0,
+        "band": "low",
+        "ambiguous": true,
+        "cues": [
+          "no_delimiter_evidence",
+          "escape_not_observed",
+          "header_uncertain"
+        ],
+        "candidates": [],
+        "diagnostics": {
+          "records": 3,
+          "consistentRecords": 3,
+          "irregularRecords": 0,
+          "modalFieldCount": 1,
+          "blankRecordsIgnored": 0,
+          "quoteObserved": true,
+          "escapeObserved": false,
+          "mixedQuoteChars": false,
+          "unclosedQuote": false,
+          "invalidClosingQuote": false,
+          "headerSignals": {
+            "headerLikeColumns": 0,
+            "dataLikeColumns": 0,
+            "neutralColumns": 1,
+            "comparedRows": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "F13",
+      "file": "13-headerless-numeric-table.csv",
+      "category": "headerless numeric table with clear data rows",
+      "coverage": [
+        "headerless-table",
+        "header-absent"
+      ],
+      "expectedKind": "detected",
+      "expected": {
+        "dialect": {
+          "delimiter": ",",
+          "quote": "\"",
+          "escape": "double",
+          "bom": false,
+          "lineEnding": "lf",
+          "header": "absent"
+        },
+        "confidence": 0.99,
+        "band": "high",
+        "ambiguous": false,
+        "cues": [
+          "quote_not_observed",
+          "escape_not_observed"
+        ],
+        "candidates": [
+          {
+            "delimiter": ",",
+            "score": 1,
+            "modalFieldCount": 3,
+            "matchingRecords": 4,
+            "records": 4
+          }
+        ],
+        "diagnostics": {
+          "records": 4,
+          "consistentRecords": 4,
+          "irregularRecords": 0,
+          "modalFieldCount": 3,
+          "blankRecordsIgnored": 0,
+          "quoteObserved": false,
+          "escapeObserved": false,
+          "mixedQuoteChars": false,
+          "unclosedQuote": false,
+          "invalidClosingQuote": false,
+          "headerSignals": {
+            "headerLikeColumns": 0,
+            "dataLikeColumns": 3,
+            "neutralColumns": 0,
+            "comparedRows": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "F14",
+      "file": "14-single-row-sample.csv",
+      "category": "one-row sample with no line ending",
+      "coverage": [
+        "single-row",
+        "no-line-ending"
+      ],
+      "expectedKind": "ambiguous",
+      "expected": {
+        "dialect": {
+          "delimiter": ",",
+          "quote": "\"",
+          "escape": "double",
+          "bom": false,
+          "lineEnding": "none",
+          "header": "uncertain"
+        },
+        "confidence": 0.5,
+        "band": "low",
+        "ambiguous": true,
+        "cues": [
+          "single_record",
+          "quote_not_observed",
+          "escape_not_observed",
+          "no_line_ending",
+          "header_uncertain"
+        ],
+        "candidates": [
+          {
+            "delimiter": ",",
+            "score": 1,
+            "modalFieldCount": 3,
+            "matchingRecords": 1,
+            "records": 1
+          }
+        ],
+        "diagnostics": {
+          "records": 1,
+          "consistentRecords": 1,
+          "irregularRecords": 0,
+          "modalFieldCount": 3,
+          "blankRecordsIgnored": 0,
+          "quoteObserved": false,
+          "escapeObserved": false,
+          "mixedQuoteChars": false,
+          "unclosedQuote": false,
+          "invalidClosingQuote": false,
+          "headerSignals": {
+            "headerLikeColumns": 0,
+            "dataLikeColumns": 0,
+            "neutralColumns": 0,
+            "comparedRows": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "F15",
+      "file": "15-unclear-header-all-text.csv",
+      "category": "clear comma dialect with an all-text header that stays uncertain",
+      "coverage": [
+        "unclear-header",
+        "header-uncertain"
+      ],
+      "expectedKind": "detected",
+      "expected": {
+        "dialect": {
+          "delimiter": ",",
+          "quote": "\"",
+          "escape": "double",
+          "bom": false,
+          "lineEnding": "lf",
+          "header": "uncertain"
+        },
+        "confidence": 0.99,
+        "band": "high",
+        "ambiguous": false,
+        "cues": [
+          "quote_not_observed",
+          "escape_not_observed",
+          "header_uncertain"
+        ],
+        "candidates": [
+          {
+            "delimiter": ",",
+            "score": 1,
+            "modalFieldCount": 3,
+            "matchingRecords": 4,
+            "records": 4
+          }
+        ],
+        "diagnostics": {
+          "records": 4,
+          "consistentRecords": 4,
+          "irregularRecords": 0,
+          "modalFieldCount": 3,
+          "blankRecordsIgnored": 0,
+          "quoteObserved": false,
+          "escapeObserved": false,
+          "mixedQuoteChars": false,
+          "unclosedQuote": false,
+          "invalidClosingQuote": false,
+          "headerSignals": {
+            "headerLikeColumns": 0,
+            "dataLikeColumns": 0,
+            "neutralColumns": 3,
+            "comparedRows": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "F16",
+      "file": "16-near-tie-delimiters.csv",
+      "category": "comma and semicolon tie exactly across every row",
+      "coverage": [
+        "near-tie",
+        "ambiguous-tie"
+      ],
+      "expectedKind": "ambiguous",
+      "expected": {
+        "dialect": {
+          "delimiter": ",",
+          "quote": "\"",
+          "escape": "double",
+          "bom": false,
+          "lineEnding": "lf",
+          "header": "present"
+        },
+        "confidence": 0,
+        "band": "low",
+        "ambiguous": true,
+        "cues": [
+          "ambiguous_delimiter",
+          "quote_not_observed",
+          "escape_not_observed"
+        ],
+        "candidates": [
+          {
+            "delimiter": ",",
+            "score": 1,
+            "modalFieldCount": 2,
+            "matchingRecords": 3,
+            "records": 3
+          },
+          {
+            "delimiter": ";",
+            "score": 1,
+            "modalFieldCount": 2,
+            "matchingRecords": 3,
+            "records": 3
+          }
+        ],
+        "diagnostics": {
+          "records": 3,
+          "consistentRecords": 3,
+          "irregularRecords": 0,
+          "modalFieldCount": 2,
+          "blankRecordsIgnored": 0,
+          "quoteObserved": false,
+          "escapeObserved": false,
+          "mixedQuoteChars": false,
+          "unclosedQuote": false,
+          "invalidClosingQuote": false,
+          "headerSignals": {
+            "headerLikeColumns": 1,
+            "dataLikeColumns": 0,
+            "neutralColumns": 1,
+            "comparedRows": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "F17",
+      "file": "17-unclosed-quote.csv",
+      "category": "unclosed quote at end of input; incomplete trailing record discarded",
+      "coverage": [
+        "unclosed-quote",
+        "malformed"
+      ],
+      "expectedKind": "ambiguous",
+      "expected": {
+        "dialect": {
+          "delimiter": ",",
+          "quote": "\"",
+          "escape": "double",
+          "bom": false,
+          "lineEnding": "lf",
+          "header": "uncertain"
+        },
+        "confidence": 0.35,
+        "band": "low",
+        "ambiguous": true,
+        "cues": [
+          "single_record",
+          "unclosed_quote",
+          "escape_not_observed",
+          "header_uncertain"
+        ],
+        "candidates": [
+          {
+            "delimiter": ",",
+            "score": 1,
+            "modalFieldCount": 2,
+            "matchingRecords": 1,
+            "records": 1
+          }
+        ],
+        "diagnostics": {
+          "records": 1,
+          "consistentRecords": 1,
+          "irregularRecords": 0,
+          "modalFieldCount": 2,
+          "blankRecordsIgnored": 0,
+          "quoteObserved": true,
+          "escapeObserved": false,
+          "mixedQuoteChars": false,
+          "unclosedQuote": true,
+          "invalidClosingQuote": false,
+          "headerSignals": {
+            "headerLikeColumns": 0,
+            "dataLikeColumns": 0,
+            "neutralColumns": 0,
+            "comparedRows": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "F18",
+      "file": "18-ragged-rows.csv",
+      "category": "one ragged row among consistent comma records",
+      "coverage": [
+        "ragged-rows",
+        "inconsistent-field-counts"
+      ],
+      "expectedKind": "detected",
+      "expected": {
+        "dialect": {
+          "delimiter": ",",
+          "quote": "\"",
+          "escape": "double",
+          "bom": false,
+          "lineEnding": "lf",
+          "header": "present"
+        },
+        "confidence": 0.857,
+        "band": "high",
+        "ambiguous": false,
+        "cues": [
+          "inconsistent_field_counts",
+          "quote_not_observed",
+          "escape_not_observed"
+        ],
+        "candidates": [
+          {
+            "delimiter": ",",
+            "score": 0.857,
+            "modalFieldCount": 3,
+            "matchingRecords": 6,
+            "records": 7
+          }
+        ],
+        "diagnostics": {
+          "records": 7,
+          "consistentRecords": 6,
+          "irregularRecords": 1,
+          "modalFieldCount": 3,
+          "blankRecordsIgnored": 0,
+          "quoteObserved": false,
+          "escapeObserved": false,
+          "mixedQuoteChars": false,
+          "unclosedQuote": false,
+          "invalidClosingQuote": false,
+          "headerSignals": {
+            "headerLikeColumns": 1,
+            "dataLikeColumns": 0,
+            "neutralColumns": 2,
+            "comparedRows": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "F19",
+      "file": "19-empty-input.csv",
+      "category": "zero-byte empty sample that must stop with structured error",
+      "coverage": [
+        "empty-input",
+        "error"
+      ],
+      "expectedKind": "error",
+      "expected": {
+        "errorCode": "ERR_EMPTY_INPUT"
+      }
+    },
+    {
+      "id": "F20",
+      "file": "20-mixed-line-endings-blank-row.csv",
+      "category": "mixed CRLF and LF endings with one blank row ignored",
+      "coverage": [
+        "blank-row",
+        "mixed-line-endings",
+        "lf",
+        "crlf"
+      ],
+      "expectedKind": "detected",
+      "expected": {
+        "dialect": {
+          "delimiter": ",",
+          "quote": "\"",
+          "escape": "double",
+          "bom": false,
+          "lineEnding": "mixed",
+          "header": "present"
+        },
+        "confidence": 0.99,
+        "band": "high",
+        "ambiguous": false,
+        "cues": [
+          "blank_rows_ignored",
+          "quote_not_observed",
+          "escape_not_observed",
+          "mixed_line_endings"
+        ],
+        "candidates": [
+          {
+            "delimiter": ",",
+            "score": 1,
+            "modalFieldCount": 2,
+            "matchingRecords": 4,
+            "records": 4
+          }
+        ],
+        "diagnostics": {
+          "records": 4,
+          "consistentRecords": 4,
+          "irregularRecords": 0,
+          "modalFieldCount": 2,
+          "blankRecordsIgnored": 1,
+          "quoteObserved": false,
+          "escapeObserved": false,
+          "mixedQuoteChars": false,
+          "unclosedQuote": false,
+          "invalidClosingQuote": false,
+          "headerSignals": {
+            "headerLikeColumns": 1,
+            "dataLikeColumns": 0,
+            "neutralColumns": 1,
+            "comparedRows": 3
+          }
+        }
+      }
+    }
+  ]
+}

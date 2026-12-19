@@ -1,0 +1,183 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    name: Test (${{ matrix.os }}, Node ${{ matrix.node }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            node: "20"
+          - os: ubuntu-latest
+            node: "22"
+          - os: ubuntu-latest
+            node: "24"
+          - os: windows-latest
+            node: "20"
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js ${{ matrix.node }}
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Test
+        run: npm test
+
+  package:
+    name: Package tarball (Linux, Node 20)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v7
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Demo
+        run: npm run demo
+
+      - name: Verify tarball contents and installed package
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$(mktemp -d)"
+          trap 'rm -rf "$work"' EXIT
+
+          npm pack --json --pack-destination "$work" > "$work/pack.json"
+
+          node - "$work/pack.json" <<'NODE'
+          const fs = require("node:fs");
+          const [result] = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
+          if (!result || !Array.isArray(result.files)) {
+            console.error("error: npm pack did not return a file list");
+            process.exit(1);
+          }
+          const paths = result.files.map((file) => file.path).sort();
+          const allowed = (p) =>
+            ["LICENSE", "README.md", "package.json"].includes(p) || p.startsWith("dist/");
+          const unexpected = paths.filter((p) => !allowed(p));
+          if (unexpected.length > 0) {
+            console.error("error: unexpected files in tarball:", unexpected.join(", "));
+            process.exit(1);
+          }
+          for (const required of [
+            "LICENSE",
+            "README.md",
+            "package.json",
+            "dist/index.js",
+            "dist/index.d.ts",
+          ]) {
+            if (!paths.includes(required)) {
+              console.error("error: missing file in tarball:", required);
+              process.exit(1);
+            }
+          }
+          console.log(`Tarball contents OK (${paths.length} files): ${paths.join(", ")}`);
+          NODE
+
+          tarball="$(node -p "JSON.parse(require('node:fs').readFileSync(process.argv[1], 'utf8'))[0].filename" "$work/pack.json")"
+          mkdir -p "$work/consumer"
+          npm install --prefix "$work/consumer" --no-audit --no-fund "$work/$tarball" >/dev/null
+
+          cat > "$work/consumer/check.mjs" <<'EOF'
+          import { detectDialect } from "csv-dialect";
+
+          const sample = "product;price;stock\nbread;1,50;12\nmilk;2,75;8\ncoffee;3,25;5";
+          const result = detectDialect(sample);
+          const expected = {
+            delimiter: ";",
+            quote: '"',
+            escape: "double",
+            header: "present",
+            confidence: 0.99,
+            band: "high",
+            ambiguous: false,
+          };
+          const actual = {
+            delimiter: result.dialect.delimiter,
+            quote: result.dialect.quote,
+            escape: result.dialect.escape,
+            header: result.dialect.header,
+            confidence: result.confidence,
+            band: result.band,
+            ambiguous: result.ambiguous,
+          };
+          if (JSON.stringify(actual) !== JSON.stringify(expected)) {
+            console.error("error: unexpected detectDialect result:", JSON.stringify(actual));
+            process.exit(1);
+          }
+          console.log("ESM consumer import OK:", JSON.stringify(actual));
+          EOF
+
+          (cd "$work/consumer" && node check.mjs)
+
+  bun-checks:
+    name: Bun ${{ matrix.bun }} checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        bun:
+          - "1.4.5"
+          - "1.5.x"
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v7
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Set up Bun ${{ matrix.bun }}
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: ${{ matrix.bun }}
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Test with Bun
+        run: npm run test:bun
+
+      - name: Demo with Bun
+        run: npm run demo:bun
+
+      - name: Type tests
+        run: npm run test:types

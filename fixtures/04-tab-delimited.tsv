@@ -1,0 +1,4 @@
+batch	station	temp_c	status
+A-100	North	21.5	ok
+A-101	South	19.8	ok
+A-102	East	23.1	check

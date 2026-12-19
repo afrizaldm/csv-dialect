@@ -1,0 +1,4 @@
+order_id,customer,quantity,unit_price
+SO-1041,Northwind Traders,4,12.50
+SO-1042,Contoso Ltd,2,7.25
+SO-1043,Fabrikam Inc,10,0.99

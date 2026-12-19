@@ -1,0 +1,64 @@
+{
+  "name": "csv-dialect",
+  "version": "0.1.0",
+  "description": "Detect the dialect of a decoded CSV text sample and map it to csv-parse or Papa Parse options.",
+  "license": "MIT",
+  "author": "Afrizal Mahendra",
+  "keywords": [
+    "csv",
+    "csv-parser",
+    "dialect",
+    "delimiter",
+    "parser",
+    "typescript",
+    "csv-parse",
+    "papaparse",
+    "detection"
+  ],
+  "homepage": "https://github.com/afrizaldm/csv-dialect#readme",
+  "bugs": "https://github.com/afrizaldm/csv-dialect/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/afrizaldm/csv-dialect.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20",
+    "bun": ">=1.4.5"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "tsc -p tsconfig.build.json",
+    "prepack": "npm run build",
+    "prepublishOnly": "npm run typecheck && npm test",
+    "pretest": "npm run build",
+    "test": "tsx --test test/vectors.test.ts test/fixtures.test.ts test/invariants.test.ts test/adapters.test.ts test/parsers.test.ts test/package.test.ts",
+    "predemo": "npm run build",
+    "demo": "node demo/quickstart.mjs",
+    "test:bun": "npm run build && bun test",
+    "demo:bun": "npm run build && bun demo/quickstart.mjs",
+    "test:types": "npm run build && tsc -p test/types/tsconfig.nodenext.json && tsc -p test/types/tsconfig.bundler.json && bun test/types/consumer.ts"
+  },
+  "devDependencies": {
+    "@types/node": "20.19.43",
+    "@types/papaparse": "5.5.3",
+    "csv-parse": "7.0.3",
+    "papaparse": "5.7.2",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3"
+  }
+}
