@@ -44,7 +44,7 @@ test('package metadata is MIT-licensed, public, ESM, Node 20+, zero runtime deps
   assert.equal(Object.hasOwn(pkg, 'private'), false);
   assert.equal(pkg.private, undefined);
   assert.equal(pkg.license, 'MIT');
-  assert.equal(pkg.author, 'Afrizal Mahendra');
+  assert.equal(pkg.author, 'Mr. President');
   assert.deepEqual(pkg.keywords, [
     'csv',
     'csv-parser',
@@ -138,7 +138,7 @@ test('package metadata is MIT-licensed, public, ESM, Node 20+, zero runtime deps
   const licensePath = join(repoRoot, 'LICENSE');
   assert.equal(existsSync(licensePath), true, 'MIT LICENSE file must exist in the repository root');
   const licenseText = readFileSync(licensePath, 'utf8').replace(/\r\n/g, '\n');
-  assert.match(licenseText, /^MIT License\n\nCopyright \(c\) 2026 Afrizal Mahendra\n/);
+  assert.match(licenseText, /^MIT License\n\nCopyright \(c\) 2026 Mr. President\n/);
   assert.ok(licenseText.includes('Permission is hereby granted, free of charge, to any person obtaining a copy'));
   assert.ok(licenseText.includes('THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR'));
   assert.equal(/\bUNLICENSED\b/.test(licenseText), false);
